@@ -1,14 +1,17 @@
 import {
   Package,
+  ShoppingCart,
+  Users,
   Shirt,
   Sparkles,
   Calendar,
   FolderOpen,
   Briefcase,
+
 } from "lucide-react";
 
 import DashboardCard from "../components/dashboard/DashboardCard";
-
+import StatCard from "../components/dashboard/StatCard";
 const modules = [
   {
     title: "SHOSHTHO FOOD",
@@ -40,11 +43,44 @@ const modules = [
     description: "Orders, Customers & Invoices",
     icon: Briefcase,
   },
+  
 ];
-
+const stats = [
+  {
+    title: "Products",
+    value: 124,
+    icon: Package,
+  },
+  {
+    title: "Orders",
+    value: 32,
+    icon: ShoppingCart,
+  },
+  {
+    title: "Customers",
+    value: 18,
+    icon: Users,
+  },
+  {
+    title: "AI Usage",
+    value: 241,
+    icon: Sparkles,
+  },
+];
 export default function DashboardPage() {
   return (
+    
     <div>
+      <div className="mb-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+  {stats.map((stat) => (
+    <StatCard
+      key={stat.title}
+      title={stat.title}
+      value={stat.value}
+      icon={stat.icon}
+    />
+  ))}
+</div>
       <div className="mb-8">
         <h2 className="text-3xl font-bold text-slate-800">
           Business Command Center
